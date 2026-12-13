@@ -31,3 +31,7 @@ jobs:
         working-directory: src-tauri
       - run: cargo +stable test --locked -- --skip recycle_restore
         working-directory: src-tauri
+        env:
+          # TEMP профілю може містити коротке ім’я 8.3, а перевірка видалення звіряє повний шлях.
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
