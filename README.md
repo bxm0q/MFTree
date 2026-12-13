@@ -5,60 +5,66 @@
 <h1 align="center">MFTree</h1>
 
 <p align="center">
-  Аналіз дискового простору NTFS для Windows 10 та 11 · x64
+  NTFS disk space analyzer for Windows 10 and 11 · x64
 </p>
 
 <p align="center">
-  <a href="https://github.com/bxm0q/MFTree/releases">Завантаження</a> ·
-  <a href="docs/development.md">Збірка</a> ·
-  <a href="docs/algorithms.md">Алгоритми</a> ·
-  <a href="docs/limitations.md">Обмеження</a> ·
+  <strong>English</strong> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.uk.md">Українська</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/bxm0q/MFTree/releases">Downloads</a> ·
+  <a href="docs/development.md">Build guide</a> ·
+  <a href="docs/algorithms.md">Algorithms</a> ·
+  <a href="docs/limitations.md">Limitations</a> ·
   <a href="LICENSE">MIT</a>
 </p>
 
-MFTree показує, які папки та файли займають найбільше місця. Після читання таблиці файлів NTFS (MFT) можна переглядати карту та фільтрувати результати без повторного сканування.
+MFTree shows which files and folders take up the most space. It reads the NTFS Master File Table (MFT) once per scan. You can then explore the treemap and filter the results without scanning the drive again.
 
-[![Аналіз дисків у темній темі. Вкладена карта папок і файлів та розподіл обсягу за розширеннями](docs/screenshots/analysis.jpg)](docs/screenshots/analysis.jpg)
+[![Disk analysis in dark mode with a nested treemap and a breakdown by file extension](docs/screenshots/analysis.jpg)](docs/screenshots/analysis.jpg)
 
-| Великі файли | Дублікати |
+| Large files | Duplicates |
 | :--- | :--- |
-| [![Світла тема. Архіви від 100 MiB з відкритим меню дій](docs/screenshots/large-files.jpg)](docs/screenshots/large-files.jpg) | [![Темна тема. У групі з трьох однакових файлів вибрано дві копії](docs/screenshots/duplicates.jpg)](docs/screenshots/duplicates.jpg) |
-| Фільтр за розміром і категорією знайшов 18 архівів від 100 MiB. | Дві копії вибрано вручну. Останню копію програма не дає позначити. |
+| [![Light mode showing archives of at least 100 MiB and the file actions menu](docs/screenshots/large-files.jpg)](docs/screenshots/large-files.jpg) | [![Dark mode showing two of three identical files selected](docs/screenshots/duplicates.jpg)](docs/screenshots/duplicates.jpg) |
+| Filtering by size and category finds 18 archives of at least 100 MiB. | With two copies selected, MFTree disables the checkbox for the last copy. |
 
-*На знімках — тестова папка MFTree Demo. Натисніть на знімок, щоб роздивитися деталі.*
+*These screenshots show the MFTree Demo folder with the interface set to Ukrainian. Click any screenshot to enlarge it.*
 
-## Перший запуск
+## Getting started
 
-1. Завантажте інсталятор x64 зі [сторінки випусків](https://github.com/bxm0q/MFTree/releases) або [зберіть програму з коду](#збірка-з-коду).
-2. Запустіть MFTree зі звичайними правами. Щоб увімкнути українську, відкрийте **Настройки → Язык → Українська**. Також доступні англійська, польська й російська.
-3. В «Огляді» виберіть **Сканувати MFT** або **Обрати папку**. Windows запитає дозвіл на читання метаданих. Підвищені права отримує лише окремий процес читання.
+1. Download the x64 installer from [Releases](https://github.com/bxm0q/MFTree/releases) or [build from source](#build-from-source).
+2. Run MFTree as a standard user. The interface defaults to Russian. To switch to English, go to **Настройки → Язык → English**. Ukrainian and Polish are also available.
+3. In **Overview**, select **Scan MFT** or **Choose folder**. Windows will ask for permission to read the metadata. Only the separate MFT reader runs with elevated privileges.
 
-> Навіть для однієї папки MFTree читає метадані всього тому, зокрема імена об’єктів у закритих каталогах. Після відмови в доступі сканування зупиняється. Для FAT32 та exFAT доступний лише огляд накопичувача.
+> Even when you select a single folder, MFTree reads metadata for the entire volume, including names in restricted folders. If you decline the Windows prompt, the scan stops. FAT32 and exFAT drives appear in Overview but cannot be scanned.
 
-## Як читати карту
+## Reading the treemap
 
-Площа прямокутника відповідає логічному розміру, а колір — розширенню файлу. Виберіть розширення у правій таблиці, щоб побачити на карті, де розміщені такі файли.
+Each rectangle represents a file or folder. Its area reflects its logical size. File colors correspond to extensions. Select an extension in the table on the right to highlight matching files.
 
-| Дія | Результат |
+| Action | Result |
 | --- | --- |
-| Навести вказівник | Назва, розмір, тип і повний шлях |
-| Двічі натиснути на папку | Збільшення вибраної гілки дерева |
-| Двічі натиснути на файл | Перехід до його рядка в таблиці |
-| Вибрати «Усі файли» | Окрема клітинка для кожного файлу, навіть порожнього |
+| Hover over a rectangle | See the name, size, type and full path |
+| Double-click a folder | Zoom in on its contents |
+| Double-click a file | Jump to its row in the table |
+| Select **All files** | See a separate tile for every file, including empty files |
 
-Сума розмірів за шляхами може відрізнятися від зайнятого місця на диску. На неї впливають жорсткі посилання, стиснення та розріджені файли.
+The sum of file sizes can differ from the space used on disk. Hard links, compression and sparse files all affect the comparison.
 
-## Пошук і очищення
+## Finding files and freeing up space
 
-- **Великі файли.** Задайте мінімальний розмір, категорію чи розширення. Результати можна відсортувати й відкрити в Провіднику.
-- **Дублікати.** MFTree групує файли за розміром, враховує жорсткі посилання та порівнює вміст за допомогою BLAKE3. Перед видаленням програма побайтово звіряє вибраний файл із копією, яка залишиться.
-- **Очищення.** Перегляньте тимчасові файли, дампи або вміст вибраної папки. Вибір завжди ручний. Якщо Windows відмовляє в переміщенні до кошика, операція припиняється. Остаточне видалення потребує окремого підтвердження.
+- **Large files** — Set a minimum size, select a category or filter by extension. Sort the results or show a file in File Explorer.
+- **Duplicates** — MFTree groups files by size, accounts for hard links and compares BLAKE3 hashes. Before deleting a file, it compares the contents byte for byte with a copy you keep.
+- **Cleanup** — Review temporary files, crash dumps or a folder of your choice. You select files manually. If Windows cannot move a file to the Recycle Bin, MFTree leaves it in place. Permanent deletion requires separate confirmation.
 
-Програма працює локально. SQLite зберігає налаштування та підсумки операцій. Дерево файлів і хеші залишаються в оперативній пам’яті.
+MFTree runs locally. SQLite stores settings and operation summaries. The file tree and hashes stay in memory.
 
-## Збірка з коду
+## Build from source
 
-Потрібні Windows x64, WebView2, Node.js 26, Rust stable MSVC, засоби C++ для Visual Studio та Windows SDK. [Підготовка середовища та перевірки](docs/development.md).
+You need 64-bit Windows, WebView2, Node.js 26, stable Rust with the MSVC toolchain, Visual Studio C++ Build Tools and the Windows SDK. See the [setup and testing guide](docs/development.md) in Ukrainian.
 
 ```powershell
 git clone https://github.com/bxm0q/MFTree.git
@@ -67,14 +73,16 @@ npm.cmd ci
 npm.cmd run tauri dev
 ```
 
-Для створення інсталятора виконайте `npm.cmd run tauri build`. Результат з’явиться в `src-tauri/target/release/bundle/nsis/`.
+Run `npm.cmd run tauri build` to create the installer in `src-tauri/target/release/bundle/nsis/`.
 
-## Документація
+## Documentation
 
-- [Архітектура та обмін даними між Rust і React](docs/architecture.md)
-- [Розбір MFT, побудова карти й перевірка дублікатів](docs/algorithms.md)
-- [Тести та результати вимірювань](docs/testing.md)
-- [Обмеження й особливості роботи з даними](docs/limitations.md)
-- [Як запропонувати зміни](CONTRIBUTING.md)
+The following guides are in Ukrainian.
 
-Код поширюється за [ліцензією MIT](LICENSE).
+- [Architecture and communication between Rust and React](docs/architecture.md)
+- [MFT parsing, treemap layout and duplicate detection](docs/algorithms.md)
+- [Tests and performance measurements](docs/testing.md)
+- [Limitations and file handling](docs/limitations.md)
+- [Contributing](CONTRIBUTING.md)
+
+MFTree is available under the [MIT License](LICENSE).
