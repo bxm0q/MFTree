@@ -1,0 +1,32 @@
+fn main() {
+    let manifest = tauri_build::AppManifest::new().commands(&[
+        "list_drives",
+        "choose_folder",
+        "start_scan",
+        "cancel_operation",
+        "get_directory",
+        "show_in_explorer",
+        "get_treemap",
+        "get_file_tiles",
+        "find_duplicates",
+        "get_duplicate_groups",
+        "settings",
+        "get_history",
+        "delete_history",
+        "analyze_cleanup",
+        "get_cleanup_items",
+        "prepare_removal",
+        "execute_removal",
+        "get_recycle_bin_info",
+        "empty_recycle_bin",
+    ]);
+    tauri_build::try_build(
+        tauri_build::Attributes::new()
+            .windows_attributes(
+                tauri_build::WindowsAttributes::new()
+                    .app_manifest(include_str!("windows.manifest")),
+            )
+            .app_manifest(manifest),
+    )
+    .unwrap();
+}

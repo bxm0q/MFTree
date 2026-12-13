@@ -1,0 +1,204 @@
+.treemap {
+  flex: none;
+  max-height: 56%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 5px 4px;
+  position: relative;
+}
+.splitter {
+  height: 7px;
+  cursor: ns-resize;
+  border-top: 1px solid var(--border);
+  position: relative;
+}
+.splitter:before {
+  content: '';
+  position: absolute;
+  left: 48%;
+  width: 4%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--muted);
+  top: -2px;
+}
+canvas {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  cursor: pointer;
+}
+.tip {
+  position: fixed;
+  background: var(--side);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  pointer-events: none;
+  padding: 10px;
+  width: 310px;
+  z-index: 2;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  box-shadow: 0 3px 15px #0004;
+}
+.tip small {
+  max-height: 45px;
+  overflow: auto;
+}
+.noMap {
+  position: absolute;
+  top: 50%;
+  align-self: center;
+}
+.mapTools {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin: 2px 0 4px;
+  font-size: 12px;
+}
+.mapTools small {
+  margin-right: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mapTools button,
+.mapTools input {
+  height: 26px;
+  min-height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+.mapTools input {
+  width: 88px;
+}
+.mapTools button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.browserPane,
+.filePane {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+}
+.filePane {
+  flex-direction: column;
+  container-type: inline-size;
+}
+.extensions {
+  width: clamp(258px, 26%, 420px);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.extList {
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.extensions .extLine {
+  display: grid;
+  grid-template-columns: minmax(56px, 1fr) 45px 72px 49px;
+  align-items: center;
+  gap: 3px;
+  text-align: right;
+  font-size: 11px;
+  width: 100%;
+  padding: 0 5px;
+  height: 22px;
+  min-height: 22px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.extensions .extHead {
+  height: 34px;
+  min-height: 34px;
+  border-block: 1px solid var(--border);
+  padding-right: 17px;
+  background: var(--side);
+  color: var(--muted);
+}
+.extLine > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.extLine > span:first-child {
+  text-align: left;
+}
+.extLine i {
+  display: inline-block;
+  vertical-align: middle;
+  width: 14px;
+  height: 18px;
+  margin: 0 5px 0 0;
+  background-image: radial-gradient(ellipse, #ffffff22, #0006);
+}
+.extLine:hover {
+  background: var(--hover);
+}
+.extLine[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--accent);
+}
+.mapPath {
+  flex: 1;
+  text-align: center;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-right: 10%;
+}
+.mapTools {
+  padding: 0 6px;
+}
+.tip b {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+@container (max-width:940px) {
+  .withMap .grid {
+    grid-template-columns: minmax(90px, 1fr) 92px 80px 60px 60px 120px 30px;
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+  .withMap .grid > span,
+  .withMap .grid > button {
+    padding-inline: 4px;
+  }
+  .withMap .grid .files {
+    display: block;
+  }
+}
+@container (max-width:690px) {
+  .withMap .grid {
+    grid-template-columns: minmax(80px, 1fr) 90px 78px 59px 57px 30px;
+  }
+  .withMap .grid .modified {
+    display: none;
+  }
+}
+@container (max-width:530px) {
+  .withMap .grid {
+    grid-template-columns: minmax(80px, 1fr) 82px 70px 30px;
+  }
+  .withMap .grid .files,
+  .withMap .grid .ext {
+    display: none;
+  }
+}
+@media (min-width: 1500px) {
+  .extensions .extLine {
+    font-size: 12px;
+    grid-template-columns: minmax(74px, 1fr) 54px 88px 65px;
+  }
+}

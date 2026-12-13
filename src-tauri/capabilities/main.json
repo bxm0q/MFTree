@@ -1,0 +1,28 @@
+{
+  "identifier": "main",
+  "description": "Локальне вікно MFTree",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "allow-list-drives",
+    "allow-choose-folder",
+    "allow-start-scan",
+    "allow-cancel-operation",
+    "allow-get-directory",
+    "allow-show-in-explorer",
+    "allow-get-treemap",
+    "allow-get-file-tiles",
+    "allow-find-duplicates",
+    "allow-get-duplicate-groups",
+    "allow-settings",
+    "allow-get-history",
+    "allow-delete-history",
+    "allow-analyze-cleanup",
+    "allow-get-cleanup-items",
+    "allow-prepare-removal",
+    "allow-execute-removal",
+    "allow-get-recycle-bin-info",
+    "allow-empty-recycle-bin"
+  ]
+}

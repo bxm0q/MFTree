@@ -1,0 +1,32 @@
+[package]
+name = "mftree"
+version = "1.2.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/bxm0q/MFTree"
+
+[[bin]]
+name = "MFTree"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "~2.13", features = [] }
+tauri-plugin-dialog = "~2.9"
+serde = { version = "1", features = ["derive"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+blake3 = "1.8"
+windows = { version = "0.101", features = [
+  "Win32_Storage_FileSystem", "Win32_Foundation", "Win32_System_Com",
+  "Win32_System_SystemInformation", "Win32_UI_Shell", "Win32_UI_Shell_Common",
+  "Win32_UI_WindowsAndMessaging", "Win32_Security", "Win32_System_Registry",
+  "Win32_System_IO", "Win32_System_Ioctl", "Win32_System_Pipes", "Win32_System_Threading"
+] }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+strip = true
