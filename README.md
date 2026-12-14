@@ -24,14 +24,14 @@
 
 MFTree shows which files and folders take up the most space. It reads the NTFS Master File Table (MFT) once per scan. You can then explore the treemap and filter the results without scanning the drive again.
 
-[![Disk analysis in dark mode with a nested treemap and a breakdown by file extension](docs/screenshots/analysis.jpg)](docs/screenshots/analysis.jpg)
+[![Disk analysis in dark mode with a nested treemap and a breakdown by file extension](docs/screenshots/en/analysis.jpg)](docs/screenshots/en/analysis.jpg)
 
 | Large files | Duplicates |
 | :--- | :--- |
-| [![Light mode showing archives of at least 100 MiB and the file actions menu](docs/screenshots/large-files.jpg)](docs/screenshots/large-files.jpg) | [![Dark mode showing two of three identical files selected](docs/screenshots/duplicates.jpg)](docs/screenshots/duplicates.jpg) |
+| [![Light mode showing archives of at least 100 MiB and the file actions menu](docs/screenshots/en/large-files.jpg)](docs/screenshots/en/large-files.jpg) | [![Dark mode showing two of three identical files selected](docs/screenshots/en/duplicates.jpg)](docs/screenshots/en/duplicates.jpg) |
 | Filtering by size and category finds 18 archives of at least 100 MiB. | With two copies selected, MFTree disables the checkbox for the last copy. |
 
-*These screenshots show the MFTree Demo folder with the interface set to Ukrainian. Click any screenshot to enlarge it.*
+*These screenshots show the MFTree Demo folder in English. Click any screenshot to enlarge it.*
 
 ## Getting started
 
